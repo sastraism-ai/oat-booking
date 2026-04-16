@@ -6,7 +6,7 @@ services:
       - "5432:5432"
     environment:
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: Nikil%403359
+      POSTGRES_PASSWORD: sastraism
       POSTGRES_DB: oat_booking
     volumes:
       - oat_pg_data:/var/lib/postgresql/data
