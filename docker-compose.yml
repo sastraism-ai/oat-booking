@@ -1,0 +1,23 @@
+services:
+  postgres:
+    image: postgres:15
+    container_name: oat-postgres
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: Nikil%403359
+      POSTGRES_DB: oat_booking
+    volumes:
+      - oat_pg_data:/var/lib/postgresql/data
+  redis:
+    image: redis:7
+    container_name: oat-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - oat_redis_data:/data
+
+volumes:
+  oat_pg_data:
+  oat_redis_data:

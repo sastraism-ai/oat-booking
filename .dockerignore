@@ -1,0 +1,13 @@
+node_modules
+**/node_modules
+dist
+**/dist
+.git
+.DS_Store
+*.log
+apps/api/.env
+apps/web/.env
+apps/api/.env.production
+apps/web/.env.production
+infra/certs/*.pem
+infra/certs/*.key

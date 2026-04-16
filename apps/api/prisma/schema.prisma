@@ -1,0 +1,162 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  USER
+  AGENT
+  ADMIN
+}
+
+enum BookingSessionStatus {
+  ACTIVE
+  COMPLETED
+  EXPIRED
+}
+
+enum EventStatus {
+  DRAFT
+  OPEN
+  CLOSED
+  SOLD_OUT
+}
+
+model User {
+  id                 String           @id @default(uuid())
+  registrationNumber String           @unique
+  attendeeName       String?
+  branch             String?
+  department         String?
+  year               String?
+  createdAt          DateTime         @default(now())
+  updatedAt          DateTime         @updatedAt
+  sessions           AuthSession[]
+  bookings           Booking[]
+  bookingSessions    BookingSession[]
+  agentSessions      AgentSession[]
+}
+
+model AuthSession {
+  id            String   @id @default(uuid())
+  tokenHash     String   @unique
+  userId        String
+  role          Role
+  agentPending  Boolean  @default(false)
+  createdAt     DateTime @default(now())
+  expiresAt     DateTime?
+  forceLogoutAt DateTime?
+  revokedAt     DateTime?
+  user          User     @relation(fields: [userId], references: [id])
+}
+
+model OtpAttempt {
+  id        String   @id @default(uuid())
+  phone     String
+  purpose   String
+  success   Boolean
+  ipAddress String
+  createdAt DateTime @default(now())
+}
+
+model QueueEntry {
+  id        String   @id @default(uuid())
+  userId    String
+  eventId   String
+  status    String
+  joinedAt  DateTime @default(now())
+  admittedAt DateTime?
+}
+
+model Event {
+  id                String               @id @default(uuid())
+  title             String
+  description       String
+  date              String
+  time              String
+  venue             String
+  bannerUrl         String?
+  totalSeats        Int
+  availableSeats    Int
+  status            EventStatus
+  bookingOpen       Boolean              @default(false)
+  bookingStartsAt   DateTime
+  maxActiveBookings Int                  @default(100)
+  createdAt         DateTime             @default(now())
+  updatedAt         DateTime             @updatedAt
+  bookings          Booking[]
+  sessions          BookingSession[]
+  capacityHistory   EventCapacityHistory[]
+}
+
+model EventCapacityHistory {
+  id        String   @id @default(uuid())
+  eventId   String
+  delta     Int
+  reason    String
+  actorId   String?
+  createdAt DateTime @default(now())
+  event     Event    @relation(fields: [eventId], references: [id])
+}
+
+model BookingSession {
+  id        String   @id
+  userId    String
+  eventId   String
+  createdAt DateTime @default(now())
+  expiresAt DateTime
+  status    BookingSessionStatus
+  user      User     @relation(fields: [userId], references: [id])
+  event     Event    @relation(fields: [eventId], references: [id])
+}
+
+model Booking {
+  id                 String   @id
+  userId             String
+  eventId            String
+  attendeeName       String
+  registrationNumber String
+  branch             String
+  department         String
+  year               String
+  checkedInAt        DateTime?
+  checkedInByAgentId String?
+  scanCount          Int      @default(0)
+  createdAt          DateTime @default(now())
+  user               User     @relation(fields: [userId], references: [id])
+  event              Event    @relation(fields: [eventId], references: [id])
+  qr                 BookingQrMetadata?
+
+  @@unique([registrationNumber], name: "registrationNumber_unique_booking")
+  @@unique([userId, eventId], name: "userId_eventId")
+}
+
+model BookingQrMetadata {
+  id        String  @id @default(uuid())
+  bookingId String  @unique
+  scanToken String  @unique
+  qrData    String
+  booking   Booking @relation(fields: [bookingId], references: [id])
+}
+
+model AgentSession {
+  id        String   @id @default(uuid())
+  sessionId String   @unique
+  userId    String
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id])
+}
+
+model AuditLog {
+  id        String   @id @default(uuid())
+  actorId   String?
+  action    String
+  entity    String
+  entityId  String?
+  meta      Json?
+  createdAt DateTime @default(now())
+}

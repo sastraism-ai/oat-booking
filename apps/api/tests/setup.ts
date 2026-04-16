@@ -1,0 +1,16 @@
+process.env.NODE_ENV = "test";
+process.env.PORT = "5002";
+process.env.DATABASE_URL = "postgresql://postgres:postgres@localhost:5432/oat_booking?schema=public";
+process.env.REDIS_URL = "redis://localhost:6379";
+process.env.CORS_ORIGIN = "http://localhost:5173";
+process.env.SESSION_COOKIE_NAME = "oat_session";
+process.env.SESSION_TTL_DAYS = "1";
+process.env.SESSION_COOKIE_SECURE = "false";
+process.env.BOOKING_WINDOW_SECONDS = "50";
+process.env.QUEUE_MAX_ACTIVE = "100";
+process.env.QUEUE_WORKER_ENABLED = "true";
+process.env.QUEUE_WORKER_INTERVAL_MS = "1500";
+process.env.QUEUE_WORKER_LOCK_MS = "2000";
+process.env.AGENT_SECRET_CODE = "admin1115";
+process.env.AGENT_ACCESS_USERNAME = "operations";
+process.env.LOG_LEVEL = "silent";

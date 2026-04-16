@@ -1,0 +1,14 @@
+[build]
+  command = "npm --workspace packages/shared run build && npm --workspace apps/web run build"
+  publish = "apps/web/dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+[context.production.environment]
+  VITE_API_URL = "https://api.jetsonsastra.xyz"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

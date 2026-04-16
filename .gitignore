@@ -1,0 +1,23 @@
+node_modules
+.env
+.env.*
+!.env.example
+!**/.env.example
+dist
+build
+.DS_Store
+coverage
+*.log
+
+# Vite
+apps/web/dist
+apps/web/.vite
+
+# Prisma
+apps/api/prisma/*.db
+
+# Logs
+logs
+
+# OS
+Thumbs.db

@@ -1,0 +1,21 @@
+{
+  "name": "oat-booking",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "start:all": "bash ./run.sh",
+    "dev": "npm run dev --workspaces --if-present",
+    "dev:servers": "npm run dev -w apps/api -w apps/web",
+    "build": "npm run build --workspaces --if-present",
+    "test": "npm run test -w apps/api",
+    "lint": "npm run lint --workspaces --if-present",
+    "typecheck": "npm --workspace packages/shared run typecheck && npm --workspace apps/api run typecheck && npm --workspace apps/web run typecheck",
+    "docker:prod": "docker compose -f docker-compose.prod.yml up --build -d"
+  },
+  "dependencies": {
+    "axios": "^1.15.0"
+  }
+}

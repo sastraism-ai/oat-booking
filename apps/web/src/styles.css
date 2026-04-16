@@ -1,0 +1,284 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  background-color: #0b0b0f;
+}
+
+::selection {
+  background: #e10600;
+  color: #f8f8f8;
+}
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+.oat-grid {
+  background-image: linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.glow-border {
+  box-shadow: 0 0 0 1px rgba(225, 6, 0, 0.4), 0 0 25px rgba(225, 6, 0, 0.3);
+}
+
+@keyframes brand-logo-float {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-8px) scale(1.02);
+  }
+}
+
+@keyframes brand-ring-spin {
+  from {
+    transform: rotate(0deg) scale(1);
+  }
+  to {
+    transform: rotate(360deg) scale(1.04);
+  }
+}
+
+@keyframes brand-shimmer-slide {
+  0% {
+    transform: translateX(-130%);
+  }
+  100% {
+    transform: translateX(360%);
+  }
+}
+
+@keyframes skeleton-wave {
+  0% {
+    transform: translateX(-160%);
+  }
+  100% {
+    transform: translateX(260%);
+  }
+}
+
+@keyframes countdown-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 1px rgba(225, 6, 0, 0.14), 0 0 24px rgba(225, 6, 0, 0.16);
+    transform: translateY(0px);
+  }
+  50% {
+    box-shadow: 0 0 0 1px rgba(225, 6, 0, 0.28), 0 0 34px rgba(225, 6, 0, 0.28);
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes success-pop {
+  0% {
+    transform: scale(0.92);
+    opacity: 0;
+  }
+  18% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes confetti-fall {
+  0% {
+    transform: translate3d(0, -30px, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(18px, 150px, 0) rotate(240deg);
+    opacity: 0;
+  }
+}
+
+@keyframes success-orb-pulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(225, 6, 0, 0.28);
+  }
+  50% {
+    transform: scale(1.08);
+    box-shadow: 0 0 0 16px rgba(225, 6, 0, 0);
+  }
+}
+
+.brand-splash-logo {
+  animation: brand-logo-float 3.2s ease-in-out infinite;
+}
+
+.brand-splash-ring {
+  animation: brand-ring-spin 7s linear infinite;
+}
+
+.brand-splash-ring-delay {
+  animation-direction: reverse;
+  animation-duration: 9s;
+}
+
+.brand-shimmer {
+  animation: brand-shimmer-slide 1.6s ease-in-out infinite;
+}
+
+.skeleton-shimmer {
+  position: absolute;
+  inset: 0;
+}
+
+.skeleton-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 20%, rgba(255, 255, 255, 0.08) 50%, transparent 80%);
+  animation: skeleton-wave 1.8s ease-in-out infinite;
+}
+
+.countdown-banner {
+  position: relative;
+  overflow: hidden;
+  animation: countdown-pulse 2.1s ease-in-out infinite;
+}
+
+.countdown-banner::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  background: linear-gradient(110deg, transparent 12%, rgba(255, 255, 255, 0.16) 45%, transparent 72%);
+  transform: translateX(-160%);
+  animation: skeleton-wave 2.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.success-badge {
+  animation: success-pop 0.7s cubic-bezier(0.2, 0.9, 0.2, 1) both;
+}
+
+.success-badge-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  background: #e10600;
+  box-shadow: 0 0 0 6px rgba(225, 6, 0, 0.14);
+}
+
+.success-confetti {
+  position: absolute;
+  top: 0;
+  width: 10px;
+  height: 22px;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, #ffffff 0%, #e10600 100%);
+  opacity: 0;
+  animation: confetti-fall 4.8s ease-in infinite;
+}
+
+.success-orb {
+  background: radial-gradient(circle at 35% 35%, rgba(255,255,255,0.9), rgba(225,6,0,0.88) 55%, rgba(225,6,0,0.15) 100%);
+  animation: success-orb-pulse 2.8s ease-in-out infinite;
+}
+
+.qr-scanner-viewport {
+  min-height: 280px;
+}
+
+.gate-success-glow {
+  background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(16, 185, 129, 0.35) 0%, transparent 70%);
+}
+
+@keyframes carousel-scroll {
+  /* translate: none triggers Composite-only on the GPU layer — linter hint is a false positive */
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+.carousel-track {
+  will-change: transform;
+  animation: carousel-scroll 28s linear infinite;
+}
+
+.carousel-wrap:hover .carousel-track {
+  animation-play-state: paused;
+}
+
+.pass-perforation {
+  position: absolute;
+  left: -14px;
+  top: 22px;
+  bottom: 22px;
+  width: 28px;
+  background:
+    radial-gradient(circle at center, transparent 0 11px, #09090c 12px) center top / 28px 36px repeat-y;
+}
+
+@media print {
+  :root {
+    color-scheme: light;
+  }
+
+  body {
+    background: #ffffff !important;
+  }
+
+  .print-hidden {
+    display: none !important;
+  }
+
+  .print-pass-shell {
+    border: 1px solid #d4d4d8 !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+    color: #111111 !important;
+  }
+
+  .print-pass-shell * {
+    color: inherit !important;
+    text-shadow: none !important;
+    box-shadow: none !important;
+  }
+
+  .print-pass-shell .oat-grid,
+  .print-pass-shell img[aria-hidden="true"] {
+    opacity: 0.04 !important;
+  }
+
+  .print-pass-shell .bg-zinc-950,
+  .print-pass-shell .bg-zinc-950\/80,
+  .print-pass-shell .bg-black\/35,
+  .print-pass-shell .bg-black\/30,
+  .print-pass-shell .bg-black\/40,
+  .print-pass-shell .bg-black\/25 {
+    background: #f5f5f5 !important;
+  }
+
+  .print-pass-shell .border-white\/10,
+  .print-pass-shell .border-white\/5 {
+    border-color: #d4d4d8 !important;
+  }
+
+  .print-pass-qr {
+    background: #fafafa !important;
+  }
+
+  .pass-perforation {
+    display: none !important;
+  }
+}
